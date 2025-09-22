@@ -195,4 +195,62 @@ tokenizer.train(text)
 
 # Encode text
 token_ids = tokenizer.encode("Hello world")
-print(f"Token IDs
+print(f"Token IDs: {token_ids}")
+
+# Decode tokens
+decoded_text = tokenizer.decode(token_ids)
+print(f"Decoded: {decoded_text}")
+
+# Save model
+tokenizer.save("my_model.json")
+
+# Load model
+new_tokenizer = BPETokenizer.load("my_model.json")
+```
+
+## Testing
+
+The implementation includes comprehensive tests to ensure correctness:
+
+```bash
+# Run all tests
+python -m pytest tests/
+
+# Test specific functionality
+python -m pytest tests/test_encoding.py
+python -m pytest tests/test_decoding.py
+```
+
+## Implementation Details
+
+### Key Design Decisions
+
+1. **Regex Pre-tokenization**: Uses `\w+|[^\w\s]` pattern to separate words from punctuation
+2. **End-of-word Markers**: Only applied to word tokens, not punctuation
+3. **Case Handling**: Converts to lowercase during training for better generalization
+4. **Vocabulary Management**: Maintains both token-to-ID and ID-to-token mappings
+
+### Performance Considerations
+
+- Time complexity: O(n²) for training, O(n) for encoding/decoding
+- Space complexity: O(v) where v is vocabulary size
+- Optimized for readability over speed (suitable for educational purposes)
+
+## Limitations
+
+- Training is case-insensitive but preserves case during encoding
+- Designed for English text (may need modifications for other languages)
+- No handling for very large vocabularies (memory constraints)
+- Greedy merge strategy may not be optimal for all corpora
+
+## Acknowledgement of LLM Usage  
+
+While the core idea and implementation of this project were done by me, I used the help of an LLM (ChatGPT by OpenAI) for certain parts that I found complicated:  
+
+- Guidance on implementing regex-based pre-tokenization.  
+- Refinement of the `decode()` function to properly remove `</w>` markers and handle punctuation spacing.  
+- Structuring the command-line interface with `argparse`.  
+
+All other parts (training loop, merging logic, vocabulary construction, encoding flow, and testing) were written and reviewed by me.  
+
+I ensured I understood each piece of code suggested by the LLM and integrated it into my implementation only after verifying it worked correctly.
